@@ -1,0 +1,16 @@
+"""Constants for the experimental local Gira IP Radio integration."""
+
+DOMAIN = "gira_ip_radio"
+CONF_PAIR = "pair"
+MANUFACTURER_ID = 0x0584
+SERVICE_UUID = "9769f147-f77a-43ae-8c35-09f0c5245308"
+WRITE_UUID = "97696341-f77a-43ae-8c35-09f0c5245308"
+NOTIFY_UUID = "9769c769-f77a-43ae-8c35-09f0c5245308"
+MODE_RADIO = "wlan_radio"
+MODE_SONOS = "sonos"
+CONF_KEEP_CONNECTED = "keep_connected"
+CONF_EXPERIMENTAL_SONOS = "experimental_sonos"
+CONF_READ_DISPLAY = "read_display"
+CONF_READ_FAVORITE_PROBE = "read_favorite_probe"
+CONF_SONOS_FAVORITES = "sonos_favorites_entity"
+CONF_SONOS_PLAYER = "sonos_player_entity"

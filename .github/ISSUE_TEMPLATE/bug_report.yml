@@ -1,0 +1,42 @@
+name: Bug report
+description: Report a reproducible problem with the Gira IP Radio integration
+title: "[Bug]: "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Integration version
+    validations:
+      required: true
+  - type: input
+    id: ha
+    attributes:
+      label: Home Assistant version
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Radio model and firmware
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Operating mode
+      options:
+        - WLAN radio
+        - Sonos control
+        - Both or not applicable
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened, and how can we reproduce it?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant integration logs
+      description: Remove MAC addresses, credentials, device names, favorite titles and unrelated private data before posting.
+      render: text

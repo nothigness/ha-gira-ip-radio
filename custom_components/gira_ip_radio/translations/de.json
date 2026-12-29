@@ -1,0 +1,97 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Gira IP-Radio verbinden",
+        "description": "Bluetooth-MAC-Adresse eingeben. Schließe die Gira-App. Falls die Verbindung eine Kopplung erfordert, versetze das Radio in den Kopplungsmodus und aktiviere die Kopplungsoption. Die Einrichtung ändert keine Geräteeinstellungen.",
+        "data": {
+          "address": "Bluetooth-MAC-Adresse",
+          "pair": "BLE-Kopplung anfordern"
+        }
+      }
+    },
+    "error": {
+      "invalid_address": "Bitte eine gültige Bluetooth-MAC-Adresse eingeben.",
+      "wrong_device": "Der erwartete Gira-Radio-BLE-Service wurde nicht gefunden.",
+      "cannot_connect": "Lesender Verbindungsversuch fehlgeschlagen. Signal prüfen, andere Apps schließen und bei Bedarf den Kopplungsmodus aktivieren. Details stehen im Home-Assistant-Protokoll."
+    },
+    "abort": {
+      "already_configured": "Dieses Radio ist bereits eingerichtet."
+    }
+  },
+  "entity": {
+    "select": {
+      "operating_mode": {
+        "name": "Betriebsmodus",
+        "state": {
+          "wlan_radio": "WLAN-Radio",
+          "sonos": "Sonos-Steuerung"
+        }
+      },
+      "sonos_favorite": {
+        "name": "Sonos-Favorit"
+      }
+    },
+    "number": {
+      "raw_volume": {
+        "name": "Lautstärke (0–30)"
+      }
+    },
+    "button": {
+      "previous_station": {
+        "name": "Zurück"
+      },
+      "next_station": {
+        "name": "Weiter"
+      }
+    },
+    "switch": {
+      "power": {
+        "name": "Ein/Aus"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Einstellungen",
+        "menu_options": {
+          "general": "Allgemein",
+          "sonos": "Sonos-Favoriten",
+          "advanced": "Erweiterte Diagnose"
+        },
+        "menu_option_descriptions": {
+          "general": "Bluetooth-Verbindung und Titelanzeige",
+          "sonos": "Optional Sonos-Lautsprecher und Favoriten verknüpfen",
+          "advanced": "Technische BLE-Diagnose"
+        }
+      },
+      "general": {
+        "title": "Allgemein",
+        "description": "Die Verbindung bleibt bei eingeschaltetem Radio für schnelle Bedienung bestehen. Sie belegt dabei einen Bluetooth-Verbindungsplatz; bei Bedarf für die Gira-App deaktivieren.",
+        "data": {
+          "keep_connected": "Schnelle Bedienung (BLE-Verbindung halten)",
+          "read_display": "Sender- und Titelinformationen anzeigen"
+        }
+      },
+      "sonos": {
+        "title": "Sonos-Favoriten",
+        "description": "Optional: Wähle den Sonos-Favoriten-Sensor und den Lautsprecher, den das Gira steuert. Beide Felder leeren, um die Verknüpfung zu entfernen.",
+        "data": {
+          "sonos_favorites_entity": "Favoriten-Sensor",
+          "sonos_player_entity": "Sonos-Lautsprecher"
+        }
+      },
+      "advanced": {
+        "title": "Erweiterte Diagnose",
+        "description": "Nur zur Protokollanalyse: liest noch nicht entschlüsselte Favoriten-Eigenschaften. Kann die Statusabfrage etwas verlängern.",
+        "data": {
+          "read_favorite_probe": "BLE-Favoritenwerte lesen (Diagnose)"
+        }
+      }
+    },
+    "error": {
+      "link_both": "Bitte entweder Sensor und Lautsprecher auswählen oder beide Felder leeren."
+    }
+  }
+}

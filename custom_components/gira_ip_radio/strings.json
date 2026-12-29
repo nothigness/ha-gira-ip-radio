@@ -1,0 +1,97 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Gira IP Radio",
+        "description": "Enter the Bluetooth MAC address and close the Gira app. If pairing is required, put the radio into pairing mode and enable pairing. Setup does not change device settings.",
+        "data": {
+          "address": "Bluetooth MAC address",
+          "pair": "Request BLE pairing"
+        }
+      }
+    },
+    "error": {
+      "invalid_address": "Enter a valid Bluetooth MAC address.",
+      "wrong_device": "The Gira radio BLE service was not found.",
+      "cannot_connect": "Read-only connection failed. Check signal, close the other app, and try pairing mode if necessary. See the Home Assistant logs."
+    },
+    "abort": {
+      "already_configured": "This radio is already configured."
+    }
+  },
+  "entity": {
+    "select": {
+      "operating_mode": {
+        "name": "Operating mode",
+        "state": {
+          "wlan_radio": "WLAN radio",
+          "sonos": "Sonos control"
+        }
+      },
+      "sonos_favorite": {
+        "name": "Sonos favorite"
+      }
+    },
+    "number": {
+      "raw_volume": {
+        "name": "Volume (0–30)"
+      }
+    },
+    "button": {
+      "previous_station": {
+        "name": "Previous"
+      },
+      "next_station": {
+        "name": "Next"
+      }
+    },
+    "switch": {
+      "power": {
+        "name": "Power"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Settings",
+        "menu_options": {
+          "general": "General",
+          "sonos": "Sonos favorites",
+          "advanced": "Advanced diagnostics"
+        },
+        "menu_option_descriptions": {
+          "general": "Bluetooth connection and display text",
+          "sonos": "Optionally link a Sonos speaker and favorites",
+          "advanced": "Technical BLE diagnostics"
+        }
+      },
+      "general": {
+        "title": "General",
+        "description": "Keep the connection open while the radio is on for responsive controls. It occupies one Bluetooth connection slot; disable it if the Gira app needs access.",
+        "data": {
+          "keep_connected": "Fast controls (keep BLE connected)",
+          "read_display": "Show station and track information"
+        }
+      },
+      "sonos": {
+        "title": "Sonos favorites",
+        "description": "Optional: select the Sonos favorites sensor and the speaker controlled by Gira. Clear both fields to remove the link.",
+        "data": {
+          "sonos_favorites_entity": "Favorites sensor",
+          "sonos_player_entity": "Sonos speaker"
+        }
+      },
+      "advanced": {
+        "title": "Advanced diagnostics",
+        "description": "For protocol analysis only: reads undecoded favorite properties. May slightly extend polling.",
+        "data": {
+          "read_favorite_probe": "Read BLE favorite properties"
+        }
+      }
+    },
+    "error": {
+      "link_both": "Select both the favorites sensor and speaker, or clear both fields."
+    }
+  }
+}
