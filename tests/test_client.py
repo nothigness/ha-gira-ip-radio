@@ -95,9 +95,11 @@ class ClientTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         self.connections = []
         self.radio_power = 1
+        self.radio_mode = 0
         async def connect(*args, **kwargs):
             gatt = FakeGatt()
             gatt.state[p.POWER.read()[1:]] = self.radio_power
+            gatt.state[p.OPERATING_MODE.read()[1:]] = self.radio_mode
             self.connections.append(gatt)
             return gatt
         self.connect = patch.object(c, "establish_connection", side_effect=connect)
@@ -139,6 +141,22 @@ class ClientTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.connections[1].disconnect_count, 0)
         await client.control(p.Action.STATION, 1)
         self.assertEqual(len(self.connections), 2)
+        self.assertFalse((await client.control(p.Action.POWER, 0)).power)
+        self.assertEqual(self.connections[1].disconnect_count, 1)
+        await client.async_close()
+
+    async def test_sonos_power_on_reconnects_from_standby(self):
+        self.radio_power = 0
+        self.radio_mode = 1
+        client = self.client(True, allow_sonos=True)
+        self.assertFalse((await client.read_state()).power)
+        self.assertEqual(self.connections[0].disconnect_count, 1)
+        state = await client.control(p.Action.POWER, 1)
+        self.assertTrue(state.power)
+        self.assertEqual(state.mode, 1)
+        self.assertEqual(len(self.connections), 2)
+        self.assertIn(p.POWER.write(1), self.connections[1].writes)
+        self.assertEqual(self.connections[1].disconnect_count, 0)
         self.assertFalse((await client.control(p.Action.POWER, 0)).power)
         self.assertEqual(self.connections[1].disconnect_count, 1)
         await client.async_close()

@@ -25,6 +25,6 @@ class GiraEntity(CoordinatorEntity[GiraCoordinator]):
 
     @property
     def controls_enabled(self) -> bool:
-        """Controls are verified in WLAN and Sonos; Sonos can be disabled."""
+        """Controls are supported in both WLAN and Sonos mode."""
         data = self.coordinator.data
         return data is not None and (data.mode == 0 or self.coordinator.client.allow_sonos)

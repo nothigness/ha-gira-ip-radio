@@ -15,7 +15,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     client = GiraClient(
         hass, entry.data[CONF_ADDRESS], entry.data.get(CONF_PAIR, False),
         keep_connected=entry.options.get(CONF_KEEP_CONNECTED, True),
-        allow_sonos=entry.options.get(True),
+        allow_sonos=True,
         read_display=entry.options.get(CONF_READ_DISPLAY, True),
         read_favorite_probe=entry.options.get(CONF_READ_FAVORITE_PROBE, False),
     )

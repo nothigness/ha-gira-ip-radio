@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- Fix a regression in the entry setup that incorrectly disabled the verified BLE controls in Sonos mode, including power-on from standby.
+- Add regression tests for entry setup and reconnecting from standby in Sonos mode.
+
 ## 1.0.0
 
 First public HACS-ready release.
